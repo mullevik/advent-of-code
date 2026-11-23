@@ -4,3 +4,4 @@ secret/
 secrets.env
 inputs/*
 aoc_session.env
+.env

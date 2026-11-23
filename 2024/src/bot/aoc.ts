@@ -167,4 +167,3 @@ export function getSolvers(members: Member[], dayIndex: number, begin: Date, end
         )
         .map((m) => m.name)
 }
-

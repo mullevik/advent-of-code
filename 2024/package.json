@@ -27,7 +27,7 @@
     "typescript": "^5.7.2"
   },
   "dependencies": {
-    "@google-cloud/functions-framework": "^3.4.2",
+    "@google-cloud/functions-framework": "^2.0.0",
     "dotenv": "^16.4.5",
     "google-auth-library": "^9.15.0",
     "google-spreadsheet": "^4.1.4",

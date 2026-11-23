@@ -4,4 +4,6 @@ module.exports = {
   transform: {
     "^.+.tsx?$": ["ts-jest", { isolatedModules: true }],
   },
+  // Load .env, .env.test before tests run (requires dotenv npm package)
+  setupFiles: ['dotenv/config'],
 };
