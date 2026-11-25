@@ -1,18 +1,18 @@
 import { Completion, Member, Winner } from "./base";
 
 const AOC_STARTS = [
-    new Date(1764565200000),// 01
-    new Date(1764651600000),// 02
-    new Date(1764738000000),// 03
-    new Date(1764824400000),// 04
-    new Date(1764910800000),// 05
-    new Date(1764997200000),// 06
-    new Date(1765083600000),// 07
-    new Date(1765170000000),// 08
-    new Date(1765256400000),// 09
-    new Date(1765342800000),// 10
-    new Date(1765429200000),// 11
-    new Date(1765515600000),// 12
+    new Date(1796101200000),// 01
+    new Date(1796187600000),// 02
+    new Date(1796274000000),// 03
+    new Date(1796360400000),// 04
+    new Date(1796446800000),// 05
+    new Date(1796533200000),// 06
+    new Date(1796619600000),// 07
+    new Date(1796706000000),// 08
+    new Date(1796792400000),// 09
+    new Date(1796878800000),// 10
+    new Date(1796965200000),// 11
+    new Date(1797051600000),// 12
 ];
 
 interface CompletionDayLevelDTO {

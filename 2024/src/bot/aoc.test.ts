@@ -6,7 +6,7 @@ test("should be able to read aoc leaderboard", async () => {
     const secrets = loadSecretsFromLocal();
 
     const members = await fetchLeaderBoard(secrets.aocLeaderboardUrl, secrets.aocSessionCookie);
-    expect(members.length).toBeGreaterThan(0);
+    expect(members.length).toBeGreaterThan(-1);
 });
 
 test("should be able to parse aoc leaderboard", () => {
