@@ -8,6 +8,7 @@
     "lint": "eslint . --ext .ts",
     "day": "npm run build && node build/cli.js",
     "benchmark": "npm run build && node build/benchmark.js",
+    "bot": "npm run build && node build/bot/cli.js",
     "start": "functions-framework --target=aocBotEntrypoint",
     "prestart": "npm run build",
     "gcp-build": "npm run build"

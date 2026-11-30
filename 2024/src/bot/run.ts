@@ -42,9 +42,8 @@ export async function writeToSlack(slackMessageText: string, secrets: Secrets, d
 }
 
 export async function runBot(secrets: Secrets, dryRun: boolean) {
+  const [slackMessageText, tableData] = await fetchData(secrets);
 
-    const [slackMessageText, tableData] = await fetchData(secrets);
-
-    await writeToSheet(tableData, secrets, dryRun);
-    await writeToSlack(slackMessageText, secrets, dryRun);
+  await writeToSheet(tableData, secrets, dryRun);
+  await writeToSlack(slackMessageText, secrets, dryRun);
 }

@@ -1,4 +1,3 @@
-
 ## Install
 
 ```
@@ -7,10 +6,38 @@ npm run build  # to build .js from .ts
 ```
 
 ## Use
+
+### Run Daily Script
+
+Process a specific day or all days:
+
+```bash
+npm run day              # uses src/bot/cli.ts entry point
+npm run benchmark        # for performance testing
 ```
-npm run benchmark  # to print benchmark output
-npm run test  # to run unit tests
+
+### Tests and Linting
+
+```bash
+npm run test             # to run unit tests
+npm run lint             # to check code style
 ```
+
+## Run AoC Bot
+
+1. Create a `secrets.env` file in the bot directory with your credentials:
+   ```
+   AOC_SESSION_COOKIE=your_session_cookie
+   GOOGLE_SERVICE_ACCOUNT_CLIENT_EMAIL=email@example.com
+   GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"
+   SLACK_WEBHOOK_URL=https://hooks.slack.com/services/xxx/yyy/zzz
+   AOC_LEADERBOARD_URL=https://...
+   GOOGLE_SHEET_ID=your_sheet_id
+   GOOGLE_SHEET_TITLE=Your Sheet Name
+   GOOGLE_SHEET_SHARING_LINK=...
+   ```
+
+3. Run: `npm run bot` for local dry run
 
 
 ## Deploy
@@ -22,7 +49,9 @@ npm run test  # to run unit tests
 3. There must be a GCP Cloud Run function deployed with this project.
 
 ### Google Cloud Run
+
 Deploy the AoC bot to Cloud Run:
+
 ```
 gcloud functions deploy aoc-bot \
 --gen2 \
@@ -33,11 +62,10 @@ gcloud functions deploy aoc-bot \
 ```
 
 ### Events
+
 Check that there is an existing GCP EventArc trigger `aoc-bot-476273`.
 
 Check that there is an existing GCP Cloud Scheduler `run-aoc-bot` and resume it.
-
-
 
 ## AOC day results
 
