@@ -31,16 +31,16 @@ test("should find solvers", () => {
         {
             name: "foo",
             n_stars: 2,
-            completions: [{ firstPart: new Date("2025-12-01 8:00"), secondPart: new Date("2025-12-01 9:00") }],
+            completions: [{ firstPart: new Date("2026-12-01 8:00"), secondPart: new Date("2026-12-01 9:00") }],
         },
         {
             name: "bar",
             n_stars: 2,
-            completions: [{ firstPart: new Date("2025-12-02 12:00"), secondPart: new Date("2025-12-02 13:00") }],
+            completions: [{ firstPart: new Date("2026-12-02 12:00"), secondPart: new Date("2026-12-02 13:00") }],
         },
     ];
 
-    const [dayIndex, begin, end] = getDayIndexFromDate(new Date("2025-12-01 9:30"));
+    const [dayIndex, begin, end] = getDayIndexFromDate(new Date("2026-12-01 9:30"));
 
     expect(getSolvers(members, dayIndex, begin, end)).toStrictEqual(["foo"]);
     expect(getSolvers(members, -1, begin, end)).toStrictEqual([]);
@@ -51,15 +51,15 @@ test("should find winners", () => {
         {
             name: "foo",
             n_stars: 2,
-            completions: [{ firstPart: new Date("2025-12-01 8:00"), secondPart: new Date("2025-12-01 9:00") }],
+            completions: [{ firstPart: new Date("2026-12-01 8:00"), secondPart: new Date("2026-12-01 9:00") }],
         },
         {
             name: "bar",
             n_stars: 2,
-            completions: [{ firstPart: new Date("2025-12-02 12:00"), secondPart: new Date("2025-12-02 13:00") }],
+            completions: [{ firstPart: new Date("2026-12-02 12:00"), secondPart: new Date("2026-12-02 13:00") }],
         },
     ];
-    const [dayIndex, begin, end] = getDayIndexFromDate(new Date("2025-12-01 9:30"));
+    const [dayIndex, begin, end] = getDayIndexFromDate(new Date("2026-12-01 9:30"));
 
-    expect(getWinners(members, begin, end)).toStrictEqual([{ name: "foo", dayIndex: 0, submissionDate: new Date("2025-12-01 9:00"), timeToSolveMs: 10800000 }]);
+    expect(getWinners(members, begin, end)).toStrictEqual([{ name: "foo", dayIndex: 0, submissionDate: new Date("2026-12-01 9:00"), timeToSolveMs: 10800000 }]);
 });
