@@ -1,0 +1,18 @@
+[project]
+name = "aoc-2026-py"
+version = "0.1.0"
+description = "Advent of Code 2026 Python solution"
+readme = "README.md"
+authors = [{ name = "viktor", email = "muller.viktor.muller@gmail.com" }]
+requires-python = ">=3.13"
+dependencies = ["pytest>=9.2.0"]
+
+[project.scripts]
+aoc = "aoc_2026_py.cli:cli"
+
+[tool.uv.build-backend]
+module-name = "aoc_2026_py"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
