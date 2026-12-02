@@ -1,6 +1,6 @@
 import { Completion, Member, Winner } from "./base";
 
-const AOC_STARTS = [
+export const AOC_STARTS = [
     new Date(1796101200000),// 01
     new Date(1796187600000),// 02
     new Date(1796274000000),// 03

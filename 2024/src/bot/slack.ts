@@ -32,14 +32,13 @@ export function buildSlackMessage(solvers: string[], winners: Winner[], yesterDa
 
     if (winners.length > 0) {
         for (const w of winners) {
-
-            out.push(`*${w.name}* deserves a :gift: for day ${w.dayIndex + 1} (solved ${prettyTime(w.timeToSolveMs)} after announcement)`);
+            out.push(`:start: *${w.name}* was the first one to solve day ${w.dayIndex + 1} (${prettyTime(w.timeToSolveMs)} after announcement)`);
         }
     }
 
     if (solvers.length > 0) {
         const sortedSolvers = [...solvers].sort((a, b) => (a.toLowerCase() < b.toLowerCase() ? -1 : 1));
-        out.push(`${sortedSolvers.map((s) => `*${s}*`).join(", ")} solved day ${yesterDayIndex + 1} in the same day it was announced`);
+        out.push(`${sortedSolvers.map((s) => `*${s}*`).join(", ")} solved day ${yesterDayIndex + 1} in the same day it was announced - go grab some :candy: from the :bowl_with_spoon:`);
     }
 
     out.push(`<${sheetsSharingLink}|Completion times> updated`)
