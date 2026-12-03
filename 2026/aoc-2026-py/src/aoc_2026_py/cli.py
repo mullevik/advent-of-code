@@ -1,10 +1,11 @@
 import argparse
 
-from aoc_2026_py import day_01, day_02
+from aoc_2026_py import day_01, day_02, day_03
 
 DAY_MAP = {
     1: day_01,
     2: day_02,
+    3: day_03,
 }
 
 
