@@ -20,10 +20,6 @@ def p1(inp: str) -> str:
 
 def p2(inp: str) -> str:
     m = parse(inp)
-
-    y_max = max(p[1] for p in m)
-    x_max = max(p[0] for p in m)
-
     squares = set()
 
     for p_anchor in m:
