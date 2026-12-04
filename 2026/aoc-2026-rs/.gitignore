@@ -1,0 +1,14 @@
+# Rust build artifacts
+/target/
+*.pdb
+
+# IDE
+.ide/**
+.idea/
+.vscode/**
+.project
+.settings/
+.buildlog/
+
+
+inputs/

@@ -1,0 +1,14 @@
+[package]
+name = "aoc-2026-rs"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+
+[[bin]]
+name = "aoc-2026-rs"
+path = "src/main.rs"
+
+[lib]
+name = "aoc_2026_rs"
+path = "src/lib.rs"
