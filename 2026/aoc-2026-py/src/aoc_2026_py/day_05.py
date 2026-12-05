@@ -1,4 +1,5 @@
 import re
+from collections import deque
 from itertools import product
 
 
@@ -18,6 +19,24 @@ def p1(inp: str) -> str:
         unique_states.add(state)
 
     return str(sum(unique_states))
+
+
+def p2(inp: str) -> str:
+    presses = inp.split()
+
+    state_stack = [0]
+    visited = {0}
+
+    while state_stack:
+        print(f"{len(visited)=}")
+        curr = state_stack.pop()
+        for p in presses:
+            next = handle_press(p, curr)
+            if len(str(next)) <= 4 and next not in visited:
+                state_stack.append(next)
+                visited.add(next)
+
+    return str(sum(visited))
 
 
 def handle_press(press: str, state: int) -> int:
