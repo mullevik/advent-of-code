@@ -9,32 +9,43 @@ def p1(inp: str) -> str:
 
 def p2(
     inp: str,
-    mapping: tuple[tuple[int, int], ...] = ((47, 30), (29, 59), (56, 35)),
+    anchor_map: tuple[tuple[int, int], ...] = ((47, 30), (29, 59), (56, 35)),
     target: int = 2026,
 ) -> str:
 
     g = parse(inp)
-    m = find_middle(g)
 
-    for v, adj in g.items():
-        if v in (1, 2, 3):
-            d = dst(v, m, g)
-            to_2026 = dst(v, 2026, g)
-            print(f"{v=}=>{adj=} {d=} {to_2026=}")
+    stack = [i + 1 for i, a in enumerate(anchor_map)]
+    g_p = {i + 1: a for i, a in enumerate(anchor_map)}
 
-    TARGET = {3: 14, 2: 37, 1: 10}
+    while stack:
+        print(f"{len(g_p)=}")
+        curr_a = stack.pop()
+        curr_p = g_p[curr_a]
 
-    candidates = set()
-    for x in range(200):
-        for y in range(200):
-            distances = {anchor: manhattan((y, x), anchor) for anchor in mapping}
-            if set(distances.values()) == set(TARGET.values()):
-                print(f"{y},{x} {distances=}")
-                candidates.add((y, x))
+        for adj in g[curr_a]:
+            if adj in g_p:
+                continue
 
-    raise ValueError(
-        f"I don't know how to solve this but only {len(candidates)} points can be this far from {target=} :shrug: so I tried to submit them all"
-    )
+            anchor_dst = {a: dst(adj, a, g) for a, _ in g_p.items()}
+
+            for c in four_neighbors(curr_p):
+                if all(manhattan(c, g_p[i]) == d for i, d in anchor_dst.items()):
+                    if adj == target:
+                        return f"{c[0]},{c[1]}"
+                    g_p[adj] = c
+                    stack.append(adj)
+
+    raise ValueError("unsatisfiable")
+
+
+def four_neighbors(p: tuple[int, int]) -> list[tuple[int, int]]:
+    return [
+        (p[0] + 1, p[1] + 0),
+        (p[0] - 1, p[1] + 0),
+        (p[0] + 0, p[1] + 1),
+        (p[0] + 0, p[1] - 1),
+    ]
 
 
 def manhattan(a, b) -> int:
